@@ -86,12 +86,12 @@ const BOOST_PRESETS = {
   law: [
     {label: '⚡法規① 錯的／非屬', star: 0, pat: 'wrong', mode: 'weak'},
     {label: '🔢法規② 數字／期限', star: 0, pat: 'num', mode: 'weak'},
-    {label: '📚法規③ 全部題（未做）', star: 0, pat: '', mode: 'new'},
+    {label: '📚法規③ 全部題', star: 0, pat: '', mode: 'all'},
   ],
   prac: [
     {label: '⭐實務① 高頻鎖分', star: 1, pat: '', mode: 'weak'},
     {label: '❌實務② 錯的／非屬', star: 0, pat: 'wrong', mode: 'weak'},
-    {label: '🔥實務③ 全部題拉分', star: 0, pat: '', mode: 'new'},
+    {label: '🔥實務③ 全部題', star: 0, pat: '', mode: 'all'},
   ],
 };
 const save = quiet => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!quiet) markDirty(); };
@@ -476,7 +476,7 @@ function practiceTab() {
   const presets = BOOST_PRESETS[p.s] || [
     {label: '⭐① 高頻鎖分', star: 1, pat: '', mode: 'weak'},
     {label: '❌② 錯的／非屬', star: 0, pat: 'wrong', mode: 'weak'},
-    {label: '🔥③ 全部題拉分', star: 0, pat: '', mode: 'new'},
+    {label: '🔥③ 全部題', star: 0, pat: '', mode: 'all'},
   ];
   const tip = p.s === 'law'
     ? '⚡ 題目來源＝精選題庫練習（含解析），非壽險公會對外公布之歷屆試題。法規 333 題、實務 248 題；真考法規100題／80分、實務50題／60分，合計>=140且單科>=60。共同科請另刷 market-quiz。數字／法規請以現行規定為準。'
@@ -1251,7 +1251,7 @@ function syncCard() {
 }
 setInterval(() => { if (document.visibilityState === 'visible') syncNow(true); }, PULL_GAP);
 
-const PAGE_VER = '1796230975';
+const PAGE_VER = '1796231213';
 /* 總入口進來常吃到瀏覽器舊 HTML；?_= 只用來強迫抓新，進站後立刻從網址列拿掉 */
 (function () {
   try {
