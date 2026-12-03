@@ -97,12 +97,12 @@ const BOOST_PRESETS = {
   law: [
     {label: '⚡法規① 全部題＋錯的', star: 0, pat: 'wrong', mode: 'weak'},
     {label: '🔢法規② 全部題＋數字', star: 0, pat: 'num', mode: 'weak'},
-    {label: '📚法規③ 全部題（不限句型）', star: 0, pat: '', mode: 'new'},
+    {label: '📚法規③ 全部題（不限句型）', star: 0, pat: '', mode: 'all'},
   ],
   prac: [
     {label: '⭐實務① 高頻鎖分', star: 1, pat: '', mode: 'weak'},
     {label: '❌實務② 錯的／非屬', star: 0, pat: 'wrong', mode: 'weak'},
-    {label: '🔥實務③ 全部題拉分', star: 0, pat: '', mode: 'new'},
+    {label: '🔥實務③ 全部題拉分', star: 0, pat: '', mode: 'all'},
   ],
 };
 const save = quiet => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!quiet) markDirty(); };
@@ -284,7 +284,7 @@ function home() {
   view = 'home'; sess = null; stopTimer();
   if (tab === 'ana') tab = 'stats';
   const tabs = [['plan', '📅 每日'], ['practice', '📝 練習'], ['mock', '⏱ 模擬'], ['wrong', '❌ 錯題'], ['stats', '📊 紀錄']];
-  let h = `<header><div class="hrow"><a class="hub" href="https://asd3354887.github.io/">← 考照入口</a><h1>${esc(CFG.title)}</h1><span class="links"><a href="note.html?v=1796330541">📖 筆記</a>
+  let h = `<header><div class="hrow"><a class="hub" href="https://asd3354887.github.io/">← 考照入口</a><h1>${esc(CFG.title)}</h1><span class="links"><a href="note.html?v=1796332520">📖 筆記</a>
     
     </span></div><nav>${tabs.map(([k, v]) =>
     `<button class="tab ${tab === k ? 'on' : ''}" data-act="tab" data-arg="${k}">${v}</button>`).join('')}</nav></header><main>`;
@@ -401,9 +401,9 @@ const dayTime = di => planStartMs() + di * 86400000;
 const dayOpen = di => di <= todayIdx() || !!(S.plan.open || {})[di];
 const dayStart = di => Math.min(dayTime(di), (S.plan.open || {})[di] || Infinity);
 function noteHref(prefix) {
-  if (typeof prefix === 'string' && prefix.endsWith('.html')) return `${prefix}?v=1796330541`;
+  if (typeof prefix === 'string' && prefix.endsWith('.html')) return `${prefix}?v=1796332520`;
   const ids = [].concat(prefix).map(p => Object.keys(NOTE).find(t => t.startsWith(p))).filter(Boolean).map(k => NOTE[k]);
-  return `note.html?v=1796330541${ids.length ? '&only=' + encodeURIComponent(ids.join(',')) : ''}`;
+  return `note.html?v=1796332520${ids.length ? '&only=' + encodeURIComponent(ids.join(',')) : ''}`;
 }
 /* 錯題／解析「看本章考點」→ note.html?only=<slug>
  * slug＝筆記 h3 的 id：
@@ -414,7 +414,7 @@ function noteChHref(ch) {
   let id = ch;
   const hit = Object.keys(NOTE).find(t => t === ch || t.startsWith(ch));
   if (hit) id = NOTE[hit];
-  return `note.html?v=1796330541&only=${encodeURIComponent(id)}`;
+  return `note.html?v=1796332520&only=${encodeURIComponent(id)}`;
 }
 function todayIdx() {
   ensurePlan();
@@ -1453,7 +1453,7 @@ function syncCard() {
 }
 setInterval(() => { if (document.visibilityState === 'visible') syncNow(true); }, PULL_GAP);
 
-const PAGE_VER = '1796330541';
+const PAGE_VER = '1796332520';
 /* 總入口進來常吃到瀏覽器舊 HTML；?_= 只用來強迫抓新，進站後立刻從網址列拿掉 */
 (function () {
   try {
